@@ -103,6 +103,9 @@
     <string name="plug_region_error">Piirkond: LV, EE, LT, FI, SE3, NO1 …</string>
     <string name="edit_hours">Tunde/päevas</string>
     <string name="edit_limit">Max €/kWh</string>
+    <string name="edit_min_hours">Min h/päevas</string>
+    <string name="edit_min_hint">Min h: nii mitu tundi lülitub pistik iga päev sisse ka siis, kui ükski tund pole hinnalaest odavam (võetakse odavaimad). Tühi = väljas.</string>
+    <string name="plug_min">vähemalt %1$s h</string>
     <string name="edit_unknown">teadmata</string>
     <string name="legend_cheap">odav</string>
     <string name="legend_expensive">kallis</string>

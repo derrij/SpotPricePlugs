@@ -103,6 +103,9 @@
     <string name="plug_region_error">Region: LV, EE, LT, FI, SE3, NO1 …</string>
     <string name="edit_hours">Godziny/dzień</string>
     <string name="edit_limit">Maks €/kWh</string>
+    <string name="edit_min_hours">Min. h/dzień</string>
+    <string name="edit_min_hint">Min. h: tyle godzin gniazdko włączy się codziennie, nawet gdy żadna godzina nie jest tańsza od limitu (wybierane są najtańsze). Puste = wył.</string>
+    <string name="plug_min">min. %1$s h</string>
     <string name="edit_unknown">nieznane</string>
     <string name="legend_cheap">tanie</string>
     <string name="legend_expensive">drogie</string>

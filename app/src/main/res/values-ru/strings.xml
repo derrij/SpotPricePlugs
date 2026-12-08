@@ -103,6 +103,9 @@
     <string name="plug_region_error">Регион: LV, EE, LT, FI, SE3, NO1 …</string>
     <string name="edit_hours">Часов в сутки</string>
     <string name="edit_limit">Макс. €/кВт·ч</string>
+    <string name="edit_min_hours">Мин. ч в сутки</string>
+    <string name="edit_min_hint">Мин. ч: столько часов розетка включится каждый день, даже если ни один час не дешевле лимита (берутся самые дешёвые). Пусто — выкл.</string>
+    <string name="plug_min">мин. %1$s ч</string>
     <string name="edit_unknown">неизвестна</string>
     <string name="legend_cheap">дёшево</string>
     <string name="legend_expensive">дорого</string>

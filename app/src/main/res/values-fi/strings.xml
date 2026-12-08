@@ -103,6 +103,9 @@
     <string name="plug_region_error">Alue: LV, EE, LT, FI, SE3, NO1 …</string>
     <string name="edit_hours">Tuntia/pv</string>
     <string name="edit_limit">Max €/kWh</string>
+    <string name="edit_min_hours">Väh. h/vrk</string>
+    <string name="edit_min_hint">Väh. h: pistorasia on päällä vähintään näin monta tuntia joka päivä, vaikka mikään tunti ei alittaisi hintakattoa (valitaan halvimmat). Tyhjä = pois.</string>
+    <string name="plug_min">väh. %1$s h</string>
     <string name="edit_unknown">tuntematon</string>
     <string name="legend_cheap">halpa</string>
     <string name="legend_expensive">kallis</string>

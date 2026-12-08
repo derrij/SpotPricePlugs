@@ -33,6 +33,7 @@ no server, no subscription.
 
 - 🔍 **Finds plugs automatically** — scans the subnet, detects Tasmota, OpenBeken and Shelly (Gen1, Gen2/3).
 - 💶 **Cheapest hours** — picks as many hours per day as you need, VAT included, never above your price cap.
+- 🌡️ **Guaranteed minimum** — optionally keeps a heater on for a few of the cheapest hours every day, even when nothing gets under the cap.
 - 📅 **The schedule lives in the plug** — timers are stored on the device and keep working with the phone off.
 - 🔁 **Updates itself** — daily after prices are published (≈13:00 CET), retrying if the exchange is late.
 - 📊 **Clear at a glance** — colour price strip for today and tomorrow, current price, time to next switch.
@@ -70,7 +71,11 @@ ScooterCharger DE 4h 55W max0.99
 Any order; separate with spaces, `_` or `-`. Also understood: `2.5h`, `4 hours`,
 `1.5kW`, `limit 0.20`, `threshold 0.20`, `<0.20`, and legacy names like
 `Scooter_DE_4_hours_limit_0.20`. Everything is optional — missing values come
-from Settings and can be edited per plug. **Copy name** in the plug card builds
+from Settings and can be edited per plug.
+
+`min2h` adds a guaranteed minimum: `Radiator EE 6h max0.10 min2h` runs up to
+6 h a day at ≤ 0.10 €/kWh, but at least 2 h every day — on days when nothing is
+that cheap, the 2 cheapest hours are taken whatever the price. **Copy name** in the plug card builds
 the right name from its current settings — paste it into the plug's web UI.
 
 ## Requirements

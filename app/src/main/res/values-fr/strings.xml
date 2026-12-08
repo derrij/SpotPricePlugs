@@ -103,6 +103,9 @@
     <string name="plug_region_error">Région : LV, EE, LT, FI, SE3, NO1 …</string>
     <string name="edit_hours">Heures/jour</string>
     <string name="edit_limit">Max €/kWh</string>
+    <string name="edit_min_hours">Min. h/jour</string>
+    <string name="edit_min_hint">Min. h : la prise reste allumée au moins ce temps chaque jour, même si aucune heure n’est sous le prix max (les moins chères sont choisies). Vide = désactivé.</string>
+    <string name="plug_min">au moins %1$s h</string>
     <string name="edit_unknown">inconnu</string>
     <string name="legend_cheap">pas cher</string>
     <string name="legend_expensive">cher</string>

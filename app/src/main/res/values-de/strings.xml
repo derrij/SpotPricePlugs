@@ -103,6 +103,9 @@
     <string name="plug_region_error">Region: LV, EE, LT, FI, SE3, NO1 …</string>
     <string name="edit_hours">Stunden/Tag</string>
     <string name="edit_limit">Max €/kWh</string>
+    <string name="edit_min_hours">Min. h/Tag</string>
+    <string name="edit_min_hint">Min. h: So viele Stunden ist die Steckdose jeden Tag an, auch wenn keine Stunde unter dem Höchstpreis liegt (die günstigsten werden gewählt). Leer = aus.</string>
+    <string name="plug_min">mind. %1$s h</string>
     <string name="edit_unknown">unbekannt</string>
     <string name="legend_cheap">günstig</string>
     <string name="legend_expensive">teuer</string>

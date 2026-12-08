@@ -103,6 +103,9 @@
     <string name="plug_region_error">Reģions: LV, EE, LT, FI, SE3, NO1 …</string>
     <string name="edit_hours">Stundas/dienā</string>
     <string name="edit_limit">Max €/kWh</string>
+    <string name="edit_min_hours">Min. h/dienā</string>
+    <string name="edit_min_hint">Min. h: tik stundas kontaktligzda ieslēgsies katru dienu, pat ja neviena stunda nav lētāka par limitu (tiek ņemtas lētākās). Tukšs = izslēgts.</string>
+    <string name="plug_min">vismaz %1$s h</string>
     <string name="edit_unknown">nezināms</string>
     <string name="legend_cheap">lēts</string>
     <string name="legend_expensive">dārgs</string>

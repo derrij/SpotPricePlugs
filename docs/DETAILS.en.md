@@ -159,6 +159,13 @@ space, `_` or `-`. What is recognised:
 | Hours | `4h`, `2.5h`, `4 hours`, `4ч`, `4_hours` |
 | Wattage | `1500W`, `1500 watts`, `2kW`, `1.5kW` |
 | Max price | `max0.20`, `max 0.20`, `limit_0.20`, `threshold 0.20`, `<0.20`, `≤0.20` |
+| Minimum hours | `min2h`, `min 1.5h`, `minimum 2 hours`, `мин2ч` |
+
+**Minimum hours** are for heating: `Radiator EE 6h max0.10 min2h` runs up to
+6 h a day at ≤ 0.10 €/kWh, but never less than 2 h — on a day when nothing is
+that cheap, the 2 cheapest hours of the day are switched on whatever the
+price. On ordinary days the minimum changes nothing. It is never more than
+the hours per day; empty or `0` turns it off.
 
 Old names like `Scooter_LV_4_hours_1500W_on_limit_0.20` keep working. A comma
 as the decimal separator works too: `max0,20`.
@@ -222,13 +229,16 @@ flash.
    day. Past slots are excluded: starting at 21:45 plans 21:45–24:00 plus
    tomorrow.
 4. For each day the cheapest slots are chosen, not above the limit — exactly
-   `hours × 4` slots of 15 minutes.
+   `hours × 4` slots of 15 minutes. If fewer than the minimum hours
+   (`min2h`) are under the limit, the cheapest slots above it are added until
+   the minimum is reached, and no more; slots that already ran today count.
 5. Adjacent slots form on/off blocks. A block across midnight stays one.
    No more than 8 blocks over the whole window (16 Tasmota timers); with two
    days each day may use 4, and tomorrow also gets what today left unused.
    If the cheapest slots are too scattered to fit, the cheapest set that does
    fit is chosen instead — still exactly the requested time and never a slot
-   above the limit (if that is impossible, the plug is on for less time).
+   above the limit beyond the minimum (if that is impossible, the plug is on
+   for less time).
 6. Day masks: Tasmota's `Days` is 7 characters **starting with Sunday**
    (`SMTWTFS`). Today's plan gets "all days except tomorrow", tomorrow's —
    only tomorrow. A block across midnight: ON with the start day's mask, OFF

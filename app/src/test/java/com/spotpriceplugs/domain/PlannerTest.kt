@@ -248,4 +248,65 @@ class PlannerTest {
         assertEquals("", Planner.stillAhead(morning, at(today, 23, 0).toInstant().toEpochMilli()))
         assertEquals("", Planner.stillAhead("", 0L))
     }
+
+    @Test fun minimumIsSwitchedOnAboveTheCapAtTheCheapestSlots() {
+        // Nothing under 0.10 today; the 2 h minimum takes the cheapest slots anyway.
+        val cheap = range("03:00", "05:00", 0.18) + range("13:00", "14:00", 0.25)
+        val p = Planner.plan(
+            listOf(day(today, cheap)), 6.0, 0.10, at(today, 0, 0), minHours = 2.0
+        ).single()
+        assertEquals(8, p.chosen.size)
+        assertEquals(
+            listOf(at(today, 3, 0) to at(today, 5, 0)),
+            p.blocks.map { it.start to it.end }
+        )
+    }
+
+    @Test fun minimumOnlyFillsTheGap() {
+        // 1 h is under the cap: it is used, and only 1 more hour comes from above it.
+        val cheap = range("02:00", "03:00", 0.05) + range("10:00", "12:00", 0.15)
+        val p = Planner.plan(
+            listOf(day(today, cheap)), 6.0, 0.10, at(today, 0, 0), minHours = 2.0
+        ).single()
+        assertEquals(8, p.chosen.size)
+        assertEquals(4, p.chosen.count { it.price <= 0.10 })
+        assertTrue(p.chosen.filter { it.price > 0.10 }.all { it.price == 0.15 })
+    }
+
+    @Test fun minimumDoesNotAddAnythingWhenCheapHoursSuffice() {
+        val p = Planner.plan(
+            listOf(day(today, todayCheap)), 4.0, 0.10, at(today, 0, 0), minHours = 2.0
+        ).single()
+        // 3 h under the cap: more than the minimum, so nothing above it.
+        assertEquals(12, p.chosen.size)
+        assertTrue(p.chosen.all { it.price <= 0.10 })
+    }
+
+    @Test fun minimumNeverExceedsHours() {
+        val p = Planner.plan(
+            listOf(day(today, emptyMap())), 1.0, 0.10, at(today, 0, 0), minHours = 3.0
+        ).single()
+        assertEquals(4, p.chosen.size)
+    }
+
+    @Test fun minimumCountsWhatAlreadyRanToday() {
+        // 1 h ran this morning above the cap; at 14:05 only 1 more hour is needed.
+        val cheap = range("04:00", "05:00", 0.20) + range("18:00", "20:00", 0.22)
+        val p = Planner.plan(
+            listOf(day(today, cheap)), 6.0, 0.10, at(today, 14, 5),
+            doneToday = done(today, "04:00", "05:00"), minHours = 2.0
+        ).single()
+        assertEquals(8, p.chosen.size)
+        assertEquals(1, p.blocks.size)
+        assertEquals(60L, java.time.Duration.between(p.blocks[0].start, p.blocks[0].end).toMinutes())
+    }
+
+    @Test fun minimumAppliesToEachDay() {
+        val plans = Planner.plan(
+            listOf(day(today, emptyMap()), day(tomorrow, range("01:00", "02:00", 0.02))),
+            3.0, 0.10, at(today, 0, 0), minHours = 2.0
+        )
+        assertEquals(8, plans[0].chosen.size) // all above the cap: just the minimum
+        assertEquals(8, plans[1].chosen.size) // 1 h cheap + 1 h to reach the minimum
+    }
 }

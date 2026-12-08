@@ -75,7 +75,7 @@ fun PlugCard(
     fallbackRegion: String,
     savingsToday: Double,
     savingsWeek: Double,
-    onSave: (region: String, hours: Double, limit: Double, watts: Double) -> Unit,
+    onSave: (region: String, hours: Double, limit: Double, minHours: Double, watts: Double) -> Unit,
     onDelete: () -> Unit,
     onRefresh: () -> Unit,
     onPower: (Boolean) -> Unit,
@@ -89,6 +89,7 @@ fun PlugCard(
     var region by rememberSaveable(plug.ip) { mutableStateOf("") }
     var hours by rememberSaveable(plug.ip) { mutableStateOf("") }
     var limit by rememberSaveable(plug.ip) { mutableStateOf("") }
+    var minHours by rememberSaveable(plug.ip) { mutableStateOf("") }
     var watts by rememberSaveable(plug.ip) { mutableStateOf("") }
     var regionInvalid by rememberSaveable(plug.ip) { mutableStateOf(false) }
 
@@ -97,6 +98,7 @@ fun PlugCard(
         region = plug.region.ifBlank { fallbackRegion }
         hours = trimNum(plug.hours)
         limit = trimNum(plug.limit)
+        minHours = if (plug.minHours > 0.0) trimNum(plug.minHours) else ""
         watts = trimWatts(plug.watts)
         regionInvalid = false
         editing = true
@@ -263,6 +265,7 @@ fun PlugCard(
                     region = region, onRegion = { region = it; regionInvalid = false },
                     hours = hours, onHours = { hours = it; regionInvalid = false },
                     limit = limit, onLimit = { limit = it; regionInvalid = false },
+                    minHours = minHours, onMinHours = { minHours = it; regionInvalid = false },
                     watts = watts, onWatts = { watts = it; regionInvalid = false },
                     measuredWatts = plug.autoWatts
                 )
@@ -272,7 +275,8 @@ fun PlugCard(
                     region.trim(),
                     parseNum(hours, plug.hours),
                     parseWatts(watts, plug.watts),
-                    parseNum(limit, plug.limit)
+                    parseNum(limit, plug.limit),
+                    parseMinHours(minHours, hours, plug)
                 )
                 NamePreview(preview, onCopy = { onCopyName(preview) })
                 if (regionInvalid) {
@@ -292,6 +296,7 @@ fun PlugCard(
                                 code,
                                 parseNum(hours, plug.hours),
                                 parseNum(limit, plug.limit),
+                                parseMinHours(minHours, hours, plug),
                                 parseWatts(watts, plug.watts)
                             )
                             editing = false
@@ -329,7 +334,8 @@ fun PlugCard(
                         Text(stringResource(if (plug.timersOn) R.string.plug_pause else R.string.plug_resume))
                     }
                 }
-                val params = stringResource(R.string.plug_params, trimNum(plug.hours), trimNum(plug.limit))
+                val params = stringResource(R.string.plug_params, trimNum(plug.hours), trimNum(plug.limit)) +
+                    if (plug.minHours > 0.0) " · " + stringResource(R.string.plug_min, trimNum(plug.minHours)) else ""
                 val wattsText = stringResource(R.string.plug_watts, trimWatts(plug.effectiveWatts))
                 // Settings summary with "Copy name" beside it: the name encodes exactly these values.
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -338,7 +344,7 @@ fun PlugCard(
                         modifier = Modifier.weight(1f)
                     )
                     TextButton(onClick = {
-                        onCopyName(DeviceName.compose(base, plug.region, plug.hours, plug.watts, plug.limit))
+                        onCopyName(DeviceName.compose(base, plug.region, plug.hours, plug.watts, plug.limit, plug.minHours))
                     }) { Text(stringResource(R.string.name_copy)) }
                 }
                 Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
@@ -357,6 +363,7 @@ private fun EditFields(
     region: String, onRegion: (String) -> Unit,
     hours: String, onHours: (String) -> Unit,
     limit: String, onLimit: (String) -> Unit,
+    minHours: String, onMinHours: (String) -> Unit,
     watts: String, onWatts: (String) -> Unit,
     /** The plug's own meter reading, shown when the field is empty (0 = none). */
     measuredWatts: Double
@@ -391,6 +398,18 @@ private fun EditFields(
             keyboardOptions = decimal
         )
         OutlinedTextField(
+            value = minHours,
+            onValueChange = onMinHours,
+            label = { Text(stringResource(R.string.edit_min_hours)) },
+            placeholder = { Text("0") },
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+            keyboardOptions = decimal
+        )
+    }
+    Spacer(Modifier.height(6.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
             value = watts,
             onValueChange = { v -> onWatts(v.filter { it.isDigit() }.take(6)) },
             label = { Text(stringResource(R.string.set_watts)) },
@@ -404,8 +423,15 @@ private fun EditFields(
             modifier = Modifier.weight(1f),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         )
+        Spacer(Modifier.weight(1f))
     }
+    Spacer(Modifier.height(4.dp))
+    Hint(stringResource(R.string.edit_min_hint))
 }
+
+/** Minimum hours from the field: empty or 0 = none, never more than the hours per day. */
+private fun parseMinHours(text: String, hours: String, plug: Plug): Double =
+    minOf(parseNum(text, 0.0), parseNum(hours, plug.hours))
 
 /** "Name for the plug: Boiler DE 4h max0.20  [Copy]" under the edit fields. */
 @Composable

@@ -180,8 +180,8 @@ private fun Screen(vm: MainViewModel = viewModel()) {
                     fallbackRegion = vm.defaultRegion,
                     savingsToday = savings?.today ?: 0.0,
                     savingsWeek = savings?.week ?: 0.0,
-                    onSave = { region, hours, limit, watts ->
-                        vm.savePlug(plug, region, hours, limit, watts)
+                    onSave = { region, hours, limit, minHours, watts ->
+                        vm.savePlug(plug, region, hours, limit, minHours, watts)
                     },
                     onDelete = { vm.deletePlug(plug) },
                     onRefresh = { vm.refresh(setOf(plug.ip)) },

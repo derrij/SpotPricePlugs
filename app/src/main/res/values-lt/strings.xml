@@ -103,6 +103,9 @@
     <string name="plug_region_error">Regionas: LV, EE, LT, FI, SE3, NO1 …</string>
     <string name="edit_hours">Val./d.</string>
     <string name="edit_limit">Max €/kWh</string>
+    <string name="edit_min_hours">Min. val./d.</string>
+    <string name="edit_min_hint">Min. val.: tiek valandų lizdas įsijungs kasdien, net jei nė viena valanda nėra pigesnė už ribą (imamos pigiausios). Tuščia = išjungta.</string>
+    <string name="plug_min">bent %1$s val.</string>
     <string name="edit_unknown">nežinoma</string>
     <string name="legend_cheap">pigi</string>
     <string name="legend_expensive">brangi</string>

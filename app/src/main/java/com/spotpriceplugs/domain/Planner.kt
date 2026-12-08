@@ -11,7 +11,9 @@ import kotlin.math.roundToInt
 
 /**
  * Planner: today + tomorrow once prices exist, the cheapest `hours` hours of
- * each whole day, never above `limit`. Only the part of today that is still
+ * each whole day, never above `limit` — except that `minHours` of them are
+ * switched on every day whatever the price (a heater must not go cold for
+ * days when nothing gets that cheap). Only the part of today that is still
  * ahead is written into the timers.
  *
  * Tasmota weekday masks: 7 characters starting with Sunday.
@@ -19,6 +21,9 @@ import kotlin.math.roundToInt
 object Planner {
     const val MAX_TIMERS = 16
     const val MAX_BLOCKS = 8
+
+    /** Added to the price of slots above the cap, so the cap is crossed only for the minimum. */
+    private const val ABOVE_LIMIT = 1_000.0
 
     data class Block(
         val start: ZonedDateTime,
@@ -97,7 +102,8 @@ object Planner {
         limit: Double,
         now: ZonedDateTime,
         horizonDays: Int = 2,
-        doneToday: Set<Instant>? = null
+        doneToday: Set<Instant>? = null,
+        minHours: Double = 0.0
     ): List<DayPlan> {
         val days = ArrayList<Pair<LocalDate, List<Slot>>>()
 
@@ -113,7 +119,7 @@ object Planner {
             }
             if (slots.isNotEmpty()) days.add(day to slots)
         }
-        return plan(days, hours, limit, now, doneToday)
+        return plan(days, hours, limit, now, doneToday, minHours)
     }
 
     /**
@@ -137,7 +143,8 @@ object Planner {
         hours: Double,
         limit: Double,
         now: ZonedDateTime,
-        doneToday: Set<Instant>? = null
+        doneToday: Set<Instant>? = null,
+        minHours: Double = 0.0
     ): List<DayPlan> {
         val cut = floorSlot(now)
         val today = now.toLocalDate()
@@ -145,13 +152,14 @@ object Planner {
             if (day != today || doneToday != null) day to slots
             else slots.filter { !it.start.isBefore(cut) }.takeIf { it.isNotEmpty() }?.let { day to it }
         }
-        return planDays(input, hours, limit, now, if (doneToday == null) emptySet() else doneToday)
+        return planDays(input, hours, limit, minHours, now, doneToday ?: emptySet())
     }
 
     private fun planDays(
         days: List<Pair<LocalDate, List<Slot>>>,
         hours: Double,
         limit: Double,
+        minHours: Double,
         now: ZonedDateTime,
         doneToday: Set<Instant>
     ): List<DayPlan> {
@@ -183,7 +191,7 @@ object Planner {
             }
             val isLast = day == days.last().first
             val allowance = (if (isLast) budget else perDay).coerceAtLeast(1)
-            val (chosen, raw) = buildPlan(slots, done, cut, hours, limit, allowance)
+            val (chosen, raw) = buildPlan(slots, done, cut, hours, limit, minHours, allowance)
             budget -= raw.count { it.second.isAfter(cut) }
             plans.add(DayPlan(day, slots, chosen, mutableListOf(), limit, raw))
             rawByDay[day] = raw
@@ -224,8 +232,10 @@ object Planner {
      * the [done] ones already behind. The slots still ahead form at most
      * [maxBlocks] on-blocks (each block costs two timers on the plug); when
      * the plain cheapest choice is more fragmented than that, the cheapest
-     * choice that does fit is taken instead. Nothing above [limit] is ever
-     * switched on, and never more than the requested time.
+     * choice that does fit is taken instead. Nothing above [limit] is switched
+     * on, unless the day would otherwise get less than [minHours]: then the
+     * cheapest slots above it make up the difference, and no more. Never more
+     * than the requested time.
      */
     private fun buildPlan(
         slots: List<Slot>,
@@ -233,17 +243,35 @@ object Planner {
         cut: ZonedDateTime,
         hours: Double,
         limit: Double,
+        minHours: Double,
         maxBlocks: Int
     ): Pair<List<Slot>, List<Pair<ZonedDateTime, ZonedDateTime>>> {
         val need = (hours * 4).roundToInt().coerceAtLeast(1)
+        val minimum = (minHours * 4).roundToInt().coerceIn(0, need)
         val remaining = (need - done.size).coerceAtLeast(0)
-        val eligible = slots
-            .filter { !it.start.isBefore(cut) && it.price <= limit + 1e-9 }
-            .sortedBy { it.start }
-        var picked = eligible
+        val ahead = slots.filter { !it.start.isBefore(cut) }.sortedBy { it.start }
+        val eligible = ahead.filter { it.price <= limit + 1e-9 }
+        // How many slots still ahead to take: the quota as far as the cap
+        // allows, but at least what the minimum is still missing.
+        val count = maxOf(
+            minOf(remaining, eligible.size),
+            minOf(minimum - done.size, remaining)
+        ).coerceAtLeast(0)
+        // Slots above the cap cost a large penalty: they are only taken when
+        // the cheap ones run out, and then the cheapest of them first.
+        val pool = if (count > eligible.size) {
+            ahead.map { if (it.price <= limit + 1e-9) it else it.copy(price = it.price + ABOVE_LIMIT) }
+        } else {
+            eligible
+        }
+        var picked = pool
             .sortedWith(compareBy({ it.price }, { it.start }))
-            .take(remaining)
-        if (runs(picked) > maxBlocks) picked = cheapestInRuns(eligible, remaining, maxBlocks)
+            .take(count)
+        if (runs(picked) > maxBlocks) picked = cheapestInRuns(pool, count, maxBlocks)
+        if (pool !== eligible) {
+            val real = ahead.associateBy { it.start }
+            picked = picked.map { real.getValue(it.start) }
+        }
         val chosen = (done + picked).sortedBy { it.start }
 
         val blocks = ArrayList<Pair<ZonedDateTime, ZonedDateTime>>()

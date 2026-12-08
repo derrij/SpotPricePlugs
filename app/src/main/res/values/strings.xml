@@ -110,6 +110,9 @@
     <string name="plug_region_error">Region: LV, EE, LT, FI, SE3, NO1 …</string>
     <string name="edit_hours">Hours/day</string>
     <string name="edit_limit">Max €/kWh</string>
+    <string name="edit_min_hours">Min h/day</string>
+    <string name="edit_min_hint">Min h/day: the plug is on at least this long every day, even when no hour is below the max price (the cheapest hours are taken). Empty = off.</string>
+    <string name="plug_min">at least %1$s h</string>
     <string name="edit_unknown">unknown</string>
     <string name="legend_cheap">cheap</string>
     <string name="legend_expensive">expensive</string>

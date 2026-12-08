@@ -103,6 +103,9 @@
     <string name="plug_region_error">Region: LV, EE, LT, FI, SE3, NO1 …</string>
     <string name="edit_hours">Timer/døgn</string>
     <string name="edit_limit">Maks €/kWh</string>
+    <string name="edit_min_hours">Min t/døgn</string>
+    <string name="edit_min_hint">Min t: så mange timer tændes stikket hver dag, selv om ingen time er under maksprisen (de billigste vælges). Tom = fra.</string>
+    <string name="plug_min">mindst %1$s t</string>
     <string name="edit_unknown">ukendt</string>
     <string name="legend_cheap">billig</string>
     <string name="legend_expensive">dyr</string>

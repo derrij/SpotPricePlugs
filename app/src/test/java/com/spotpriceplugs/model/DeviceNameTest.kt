@@ -103,4 +103,24 @@ class DeviceNameTest {
         assertEquals(false, DeviceName.parse("10.0.0.7", "shellyplugsg3-8cbfea9d1c40", 4.0, 0.2).managed)
         assertEquals(false, DeviceName.parse("10.0.0.8", "Kitchen lamp", 4.0, 0.2).managed)
     }
+
+    @Test fun minimumHours() {
+        assertEquals(2.0, DeviceName.minHours("Radiator EE 6h max0.10 min2h"))
+        assertEquals(1.5, DeviceName.minHours("Radiator EE min 1.5h 6h"))
+        assertEquals(2.0, DeviceName.minHours("Радиатор LV 6ч мин2ч"))
+        assertNull(DeviceName.minHours("Radiator EE 6h max0.10"))
+        // The minimum is not taken for the hours, whichever comes first.
+        assertEquals(6.0, DeviceName.hours("Radiator EE min2h 6h"))
+        assertEquals(6.0, DeviceName.hours("Radiator EE 6h min 2h"))
+        assertEquals("Radiator", DeviceName.baseName("Radiator EE 6h max0.10 min2h"))
+        assertEquals(2.0, DeviceName.parse("10.0.0.5", "Radiator EE 6h min2h", 4.0, 0.2).minHours, 0.0)
+    }
+
+    @Test fun composeWithMinimumParsesBack() {
+        val name = DeviceName.compose("Radiator", "EE", 6.0, 0.0, 0.1, 2.0)
+        assertEquals("Radiator EE 6h max0.10 min2h", name)
+        assertEquals(6.0, DeviceName.hours(name))
+        assertEquals(2.0, DeviceName.minHours(name))
+        assertEquals(0.1, DeviceName.limit(name))
+    }
 }

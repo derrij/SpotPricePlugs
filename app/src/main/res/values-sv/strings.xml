@@ -103,6 +103,9 @@
     <string name="plug_region_error">Region: LV, EE, LT, FI, SE3, NO1 …</string>
     <string name="edit_hours">Timmar/dygn</string>
     <string name="edit_limit">Max €/kWh</string>
+    <string name="edit_min_hours">Min h/dygn</string>
+    <string name="edit_min_hint">Min h: så många timmar slås uttaget på varje dag, även om ingen timme är under maxpriset (de billigaste väljs). Tomt = av.</string>
+    <string name="plug_min">minst %1$s h</string>
     <string name="edit_unknown">okänd</string>
     <string name="legend_cheap">billig</string>
     <string name="legend_expensive">dyr</string>

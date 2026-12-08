@@ -103,6 +103,9 @@
     <string name="plug_region_error">Regio: LV, EE, LT, FI, SE3, NO1 …</string>
     <string name="edit_hours">Uren/dag</string>
     <string name="edit_limit">Max €/kWh</string>
+    <string name="edit_min_hours">Min. u/dag</string>
+    <string name="edit_min_hint">Min. u: zoveel uur gaat de stekker elke dag aan, ook als geen enkel uur onder de maximumprijs ligt (de goedkoopste worden gekozen). Leeg = uit.</string>
+    <string name="plug_min">min. %1$s u</string>
     <string name="edit_unknown">onbekend</string>
     <string name="legend_cheap">goedkoop</string>
     <string name="legend_expensive">duur</string>

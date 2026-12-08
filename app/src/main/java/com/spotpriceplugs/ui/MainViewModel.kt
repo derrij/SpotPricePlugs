@@ -400,9 +400,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         return true
     }
 
-    fun savePlug(plug: Plug, region: String, hours: Double, limit: Double, watts: Double) {
+    fun savePlug(plug: Plug, region: String, hours: Double, limit: Double, minHours: Double, watts: Double) {
         store.updatePlug(plug.ip) {
-            it.copy(region = region, hours = hours, limit = limit, watts = watts)
+            it.copy(region = region, hours = hours, limit = limit, minHours = minHours, watts = watts)
         }
         reload()
         say(R.string.msg_saved_plug, plug.displayName)

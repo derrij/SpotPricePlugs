@@ -30,6 +30,12 @@ data class Plug(
     val region: String,
     val hours: Double,
     val limit: Double,
+    /**
+     * Hours per day that are switched on even when no slot is under [limit]:
+     * the cheapest slots of the day are taken to make up the difference
+     * (0 = none; never more than [hours]).
+     */
+    val minHours: Double = 0.0,
     /** Load power, W. 0 = unknown, so no savings in euros are computed. */
     val watts: Double = 0.0,
     /** Device type: PlugKind.TASMOTA / SHELLY_RPC / SHELLY_GEN1 / OPENBEKEN. */
@@ -82,6 +88,7 @@ data class Plug(
         put("region", region)
         put("hours", hours)
         put("limit", limit)
+        put("minHours", minHours)
         put("watts", watts)
         put("kind", kind)
         put("power", power)
@@ -107,6 +114,7 @@ data class Plug(
             region = o.optString("region", ""),
             hours = o.optDouble("hours", 4.0),
             limit = o.optDouble("limit", 0.20),
+            minHours = o.optDouble("minHours", 0.0),
             watts = o.optDouble("watts", 0.0),
             kind = o.optInt("kind", PlugKind.TASMOTA),
             power = o.optBoolean("power", false),
@@ -139,6 +147,7 @@ data class Plug(
  *   hours    4h, 2.5h, 4 hours, 4ч
  *   power    1500W, 2kW, 1.5kW
  *   max      max0.20, limit 0.20, threshold 0.2, <0.20, ≤0,20
+ *   min      min2h, min 1.5h, мин2ч: hours per day even above max
  */
 object DeviceName {
     /** Example shown in UI hints. */
@@ -167,7 +176,8 @@ object DeviceName {
      * but left alone until the user chooses to control it.
      */
     fun hasParameters(name: String): Boolean =
-        region(name) != null || hours(name) != null || limit(name) != null || watts(name) != null
+        region(name) != null || hours(name) != null || limit(name) != null ||
+            watts(name) != null || minHours(name) != null
 
     private const val SEP = """[_\-\s.,;|/]"""
     private const val NUM = """(\d+(?:[.,]\d+)?)"""
@@ -191,6 +201,11 @@ object DeviceName {
         """(?:limit|threshold|max|≤|<=|<)[_\-\s:=]*$NUM""",
         RegexOption.IGNORE_CASE
     )
+    /** "min2h", "min 1.5h", "minimum 2 hours": comes before [hoursRe], which would take "2h" from it. */
+    private val minRe = Regex(
+        """(?<!\p{L})(?:min(?:imum)?|мин)[_\-\s:=]*$NUM[_\-\s]*(?:hours?|hrs?|h|часа|часов|час|ч)(?!\p{L})""",
+        RegexOption.IGNORE_CASE
+    )
     private val wattsRe = Regex(
         """(?<![\d.,])(\d{2,5})[_\-\s]*w(?:atts?)?(?!\p{L})""",
         RegexOption.IGNORE_CASE
@@ -206,12 +221,16 @@ object DeviceName {
         regionRe.find(name)?.groupValues?.get(1)?.uppercase()
 
     fun hours(name: String): Double? =
-        hoursRe.find(name)?.groupValues?.get(1)?.let(::num)
+        hoursRe.find(name.replace(minRe, " "))?.groupValues?.get(1)?.let(::num)
             ?.takeIf { it in 0.25..24.0 }
 
     fun limit(name: String): Double? =
         limitRe.find(name)?.groupValues?.get(1)?.let(::num)
             ?.takeIf { it > 0.0 && it < 100.0 }
+
+    fun minHours(name: String): Double? =
+        minRe.find(name)?.groupValues?.get(1)?.let(::num)
+            ?.takeIf { it in 0.25..24.0 }
 
     fun watts(name: String): Double? {
         val w = wattsRe.find(name)?.groupValues?.get(1)?.let(::num)
@@ -228,7 +247,7 @@ object DeviceName {
      */
     fun baseName(name: String): String {
         var rest = name
-        for (re in listOf(limitRe, kiloWattsRe, wattsRe, hoursRe, regionRe, fillerRe)) {
+        for (re in listOf(minRe, limitRe, kiloWattsRe, wattsRe, hoursRe, regionRe, fillerRe)) {
             rest = rest.replace(re, " ")
         }
         return rest.split(Regex("""[_\-\s]+""")).filter { it.isNotBlank() }.joinToString(" ")
@@ -236,10 +255,17 @@ object DeviceName {
 
     /**
      * Builds a device name in the recommended short form, e.g.
-     * "Boiler DE 4h 2000W max0.20". Numbers always use a dot, regardless of
+     * "Boiler DE 4h 2000W max0.20 min1h". Numbers always use a dot, regardless of
      * the phone's locale, so the parser reads them back unchanged.
      */
-    fun compose(base: String, region: String, hours: Double, watts: Double, limit: Double): String {
+    fun compose(
+        base: String,
+        region: String,
+        hours: Double,
+        watts: Double,
+        limit: Double,
+        minHours: Double = 0.0
+    ): String {
         fun plain(v: Double) =
             if (v % 1.0 == 0.0) v.toLong().toString()
             else String.format(java.util.Locale.US, "%.2f", v).trimEnd('0')
@@ -249,6 +275,7 @@ object DeviceName {
             if (hours > 0.0) add("${plain(hours)}h")
             if (watts > 0.0) add("${watts.toLong()}W")
             if (limit > 0.0) add("max" + String.format(java.util.Locale.US, "%.2f", limit))
+            if (minHours > 0.0) add("min${plain(minHours)}h")
         }.joinToString(" ")
     }
 
@@ -269,6 +296,7 @@ object DeviceName {
             region = region ?: "",
             hours = hours(name) ?: fallbackHours,
             limit = limit(name) ?: fallbackLimit,
+            minHours = minHours(name) ?: 0.0,
             watts = watts(name) ?: fallbackWatts,
             kind = kind,
             model = model,
