@@ -106,6 +106,11 @@
     <string name="edit_min_hours">Min. h/Tag</string>
     <string name="edit_min_hint">Min. h: So viele Stunden ist die Steckdose jeden Tag an, auch wenn keine Stunde unter dem Höchstpreis liegt (die günstigsten werden gewählt). Leer = aus.</string>
     <string name="plug_min">mind. %1$s h</string>
+    <string name="edit_heat_to">Heizen bis °C</string>
+    <string name="edit_keep_above">Mindestens °C</string>
+    <string name="edit_off">aus</string>
+    <string name="edit_thermostat_hint">Thermostat (Tasmota mit Temperatursensor): In den geplanten Stunden heizt die Steckdose bis zur ersten Temperatur, sonst schaltet sie nur ein, wenn der Raum unter die zweite fällt – unabhängig vom Preis. Nutzt Rule3 der Steckdose. Leer = aus.</string>
+    <string name="plug_thermostat">Thermostat %1$s °C, min. %2$s °C</string>
     <string name="edit_unknown">unbekannt</string>
     <string name="legend_cheap">günstig</string>
     <string name="legend_expensive">teuer</string>
@@ -171,6 +176,7 @@
     <string name="e_rejected">%1$s lehnte den Befehl ab: %2$s</string>
     <string name="e_schedule_rejected">%1$s lehnte den Zeitplan ab</string>
     <string name="e_too_many_blocks">Mehr als %1$d Ein/Aus-Blöcke — sie passen nicht in den Gerätezeitplan</string>
+    <string name="e_no_sensor">%1$s: kein Temperatursensor gefunden — der Thermostatmodus braucht einen</string>
 
     <!-- Network errors, accessibility -->
     <string name="e_net_timeout">Zeitüberschreitung der Verbindung</string>

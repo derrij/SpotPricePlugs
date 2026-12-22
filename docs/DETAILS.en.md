@@ -167,6 +167,32 @@ that cheap, the 2 cheapest hours of the day are switched on whatever the
 price. On ordinary days the minimum changes nothing. It is never more than
 the hours per day; empty or `0` turns it off.
 
+### Thermostat mode (Tasmota with a sensor)
+
+For a Tasmota with its own temperature sensor (Sonoff TH16, THR320D, any
+device with a DS18B20, SI7021, AM2301 …) the plug card has two more fields:
+
+- **Heat to °C** — the temperature kept in the planned (cheapest) hours;
+- **Keep above °C** — the temperature kept the rest of the time, whatever
+  the price (empty = no protection: outside the planned hours the plug stays
+  off).
+
+How it works on the plug:
+
+- timers 1–8 mark the start of the planned windows, 9–16 their end, with
+  `Action 3`: they do not switch the relay, they raise `Clock#Timer`;
+- `Rule3` sets `Var4`/`Var5` (the on/off band, ±0.5 °C around the set
+  temperature) on each window start and end, and switches `Power1` by the
+  sensor: `ON SI7021#Temperature<%var4% DO Power1 1 ENDON` …;
+- after a reboot the protection band holds until the next window or update.
+
+The sensor is found with `Status 10` (the first one that reports a
+temperature; °F is converted). The rule reacts on each sensor reading; when
+the plan is written, the current reading is applied at once. `Rule1` and
+`Rule2` stay yours; `Rule3` is taken by the mode — and removed when the mode
+is switched off (only if it is the app's rule). **Pause** also pauses the
+rule.
+
 Old names like `Scooter_LV_4_hours_1500W_on_limit_0.20` keep working. A comma
 as the decimal separator works too: `max0,20`.
 
@@ -295,6 +321,11 @@ The release build (`assembleRelease`) is signed with the key from
   follow the same daylight-saving rules (Shelly; Tasmota with `Timezone 99`),
   so blocks after the change stay at the right time. A Tasmota on a fixed
   `Timezone` is written with its fixed offset.
+* **Tasmota time zone.** Before writing timers the app gives a Tasmota the
+  phone's time zone: `TimeStd`/`TimeDst` with the daylight-saving rules and
+  `Timezone 99` (a zone without DST gets `Timezone +03:00`), so the plug's
+  clock shows the same time as the phone. Written only when it differs; a
+  zone whose rules Tasmota cannot express leaves the plug as it is.
 * **Maximum 16 timers** = 8 blocks. Tasmota cannot do more.
 * **The plug must know the time (NTP).** Before writing timers the app reads
   the plug's clock (`Status 7` on Tasmota, `Sys.GetStatus` / `/status` on

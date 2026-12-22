@@ -400,10 +400,28 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         return true
     }
 
-    fun savePlug(plug: Plug, region: String, hours: Double, limit: Double, minHours: Double, watts: Double) {
+    fun savePlug(
+        plug: Plug,
+        region: String,
+        hours: Double,
+        limit: Double,
+        minHours: Double,
+        watts: Double,
+        heatTo: Double,
+        keepAbove: Double
+    ) {
         store.updatePlug(plug.ip) {
-            it.copy(region = region, hours = hours, limit = limit, minHours = minHours, watts = watts)
+            val thermostatChanged = it.heatTo != heatTo || it.keepAbove != keepAbove
+            it.copy(
+                region = region, hours = hours, limit = limit, minHours = minHours, watts = watts,
+                heatTo = heatTo, keepAbove = keepAbove,
+                // The thermostat lives on the plug, not in the timer list
+                // compared before a background write: make the next run write it.
+                applied = if (thermostatChanged) "" else it.applied,
+                nextAt = if (thermostatChanged) System.currentTimeMillis() else it.nextAt
+            )
         }
+        Scheduler.schedule(context)
         reload()
         say(R.string.msg_saved_plug, plug.displayName)
     }
@@ -468,7 +486,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         action = {
             when {
                 PlugKind.isShelly(plug.kind) -> Shelly.setTimersEnabled(plug.ip, plug.kind, on)
-                plug.kind != PlugKind.OPENBEKEN -> Tasmota.setTimersEnabled(plug.ip, on)
+                plug.kind != PlugKind.OPENBEKEN -> Tasmota.setTimersEnabled(plug.ip, on, plug.thermostat)
                 !on -> OpenBeken.clear(plug.ip)
                 else -> {
                     // Pausing removed the plug's clock events: write the plan again.

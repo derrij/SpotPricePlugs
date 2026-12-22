@@ -106,6 +106,11 @@
     <string name="edit_min_hours">Min. u/dag</string>
     <string name="edit_min_hint">Min. u: zoveel uur gaat de stekker elke dag aan, ook als geen enkel uur onder de maximumprijs ligt (de goedkoopste worden gekozen). Leeg = uit.</string>
     <string name="plug_min">min. %1$s u</string>
+    <string name="edit_heat_to">Verwarm tot °C</string>
+    <string name="edit_keep_above">Minimaal °C</string>
+    <string name="edit_off">uit</string>
+    <string name="edit_thermostat_hint">Thermostaat (Tasmota met temperatuursensor): in de geplande uren verwarmt de stekker tot de eerste temperatuur, de rest van de tijd gaat hij alleen aan als de kamer kouder wordt dan de tweede, ongeacht de prijs. Gebruikt Rule3 van de stekker. Leeg = uit.</string>
+    <string name="plug_thermostat">thermostaat %1$s °C, min. %2$s °C</string>
     <string name="edit_unknown">onbekend</string>
     <string name="legend_cheap">goedkoop</string>
     <string name="legend_expensive">duur</string>
@@ -171,6 +176,7 @@
     <string name="e_rejected">%1$s wees de opdracht af: %2$s</string>
     <string name="e_schedule_rejected">%1$s wees het schema af</string>
     <string name="e_too_many_blocks">Meer dan %1$d aan/uit-blokken — ze passen niet in het apparaatschema</string>
+    <string name="e_no_sensor">%1$s: geen temperatuursensor gevonden — de thermostaatmodus heeft er een nodig</string>
 
     <!-- Network errors, accessibility -->
     <string name="e_net_timeout">time-out van de verbinding</string>

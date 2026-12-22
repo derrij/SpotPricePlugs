@@ -106,6 +106,11 @@
     <string name="edit_min_hours">Min. h/jour</string>
     <string name="edit_min_hint">Min. h : la prise reste allumée au moins ce temps chaque jour, même si aucune heure n’est sous le prix max (les moins chères sont choisies). Vide = désactivé.</string>
     <string name="plug_min">au moins %1$s h</string>
+    <string name="edit_heat_to">Chauffer à °C</string>
+    <string name="edit_keep_above">Au moins °C</string>
+    <string name="edit_off">désactivé</string>
+    <string name="edit_thermostat_hint">Thermostat (Tasmota avec sonde de température) : aux heures planifiées, la prise chauffe jusqu\'à la première température ; le reste du temps, elle ne s\'allume que si la pièce descend sous la seconde, quel que soit le prix. Utilise la Rule3 de la prise. Vide = désactivé.</string>
+    <string name="plug_thermostat">thermostat %1$s °C, min. %2$s °C</string>
     <string name="edit_unknown">inconnu</string>
     <string name="legend_cheap">pas cher</string>
     <string name="legend_expensive">cher</string>
@@ -172,6 +177,7 @@
     <string name="e_rejected">%1$s a rejeté la commande : %2$s</string>
     <string name="e_schedule_rejected">%1$s a rejeté le planning</string>
     <string name="e_too_many_blocks">Plus de %1$d blocs marche/arrêt — ils ne tiennent pas dans le planning de l\'appareil</string>
+    <string name="e_no_sensor">%1$s : aucune sonde de température trouvée — le mode thermostat en a besoin</string>
 
     <!-- Network errors, accessibility -->
     <string name="e_net_timeout">délai de connexion dépassé</string>

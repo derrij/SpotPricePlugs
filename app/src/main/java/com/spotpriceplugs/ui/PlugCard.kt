@@ -75,7 +75,15 @@ fun PlugCard(
     fallbackRegion: String,
     savingsToday: Double,
     savingsWeek: Double,
-    onSave: (region: String, hours: Double, limit: Double, minHours: Double, watts: Double) -> Unit,
+    onSave: (
+        region: String,
+        hours: Double,
+        limit: Double,
+        minHours: Double,
+        watts: Double,
+        heatTo: Double,
+        keepAbove: Double
+    ) -> Unit,
     onDelete: () -> Unit,
     onRefresh: () -> Unit,
     onPower: (Boolean) -> Unit,
@@ -91,6 +99,8 @@ fun PlugCard(
     var limit by rememberSaveable(plug.ip) { mutableStateOf("") }
     var minHours by rememberSaveable(plug.ip) { mutableStateOf("") }
     var watts by rememberSaveable(plug.ip) { mutableStateOf("") }
+    var heatTo by rememberSaveable(plug.ip) { mutableStateOf("") }
+    var keepAbove by rememberSaveable(plug.ip) { mutableStateOf("") }
     var regionInvalid by rememberSaveable(plug.ip) { mutableStateOf(false) }
 
     fun startEditing() {
@@ -100,6 +110,8 @@ fun PlugCard(
         limit = trimNum(plug.limit)
         minHours = if (plug.minHours > 0.0) trimNum(plug.minHours) else ""
         watts = trimWatts(plug.watts)
+        heatTo = if (plug.heatTo > 0.0) trimNum(plug.heatTo) else ""
+        keepAbove = if (plug.keepAbove > 0.0) trimNum(plug.keepAbove) else ""
         regionInvalid = false
         editing = true
     }
@@ -269,6 +281,13 @@ fun PlugCard(
                     watts = watts, onWatts = { watts = it; regionInvalid = false },
                     measuredWatts = plug.autoWatts
                 )
+                // Thermostat mode needs Tasmota rules and a sensor on the plug.
+                if (plug.kind == PlugKind.TASMOTA) {
+                    ThermostatFields(
+                        heatTo = heatTo, onHeatTo = { heatTo = it },
+                        keepAbove = keepAbove, onKeepAbove = { keepAbove = it }
+                    )
+                }
                 // Live preview: the name that would carry exactly these settings.
                 val preview = DeviceName.compose(
                     base,
@@ -297,7 +316,9 @@ fun PlugCard(
                                 parseNum(hours, plug.hours),
                                 parseNum(limit, plug.limit),
                                 parseMinHours(minHours, hours, plug),
-                                parseWatts(watts, plug.watts)
+                                parseWatts(watts, plug.watts),
+                                parseDegrees(heatTo),
+                                parseDegrees(keepAbove)
                             )
                             editing = false
                         },
@@ -335,7 +356,12 @@ fun PlugCard(
                     }
                 }
                 val params = stringResource(R.string.plug_params, trimNum(plug.hours), trimNum(plug.limit)) +
-                    if (plug.minHours > 0.0) " · " + stringResource(R.string.plug_min, trimNum(plug.minHours)) else ""
+                    (if (plug.minHours > 0.0) " · " + stringResource(R.string.plug_min, trimNum(plug.minHours)) else "") +
+                    if (plug.thermostat) " · " + stringResource(
+                        R.string.plug_thermostat,
+                        trimNum(plug.heatTo),
+                        if (plug.keepAbove > 0.0) trimNum(plug.keepAbove) else "–"
+                    ) else ""
                 val wattsText = stringResource(R.string.plug_watts, trimWatts(plug.effectiveWatts))
                 // Settings summary with "Copy name" beside it: the name encodes exactly these values.
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -428,6 +454,42 @@ private fun EditFields(
     Spacer(Modifier.height(4.dp))
     Hint(stringResource(R.string.edit_min_hint))
 }
+
+@Composable
+private fun ThermostatFields(
+    heatTo: String, onHeatTo: (String) -> Unit,
+    keepAbove: String, onKeepAbove: (String) -> Unit
+) {
+    val decimal = KeyboardOptions(keyboardType = KeyboardType.Decimal)
+    Spacer(Modifier.height(10.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = heatTo,
+            onValueChange = onHeatTo,
+            label = { Text(stringResource(R.string.edit_heat_to)) },
+            placeholder = { Text(stringResource(R.string.edit_off)) },
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+            keyboardOptions = decimal
+        )
+        OutlinedTextField(
+            value = keepAbove,
+            onValueChange = onKeepAbove,
+            label = { Text(stringResource(R.string.edit_keep_above)) },
+            placeholder = { Text(stringResource(R.string.edit_off)) },
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+            keyboardOptions = decimal,
+            enabled = heatTo.isNotBlank()
+        )
+    }
+    Spacer(Modifier.height(4.dp))
+    Hint(stringResource(R.string.edit_thermostat_hint))
+}
+
+/** A temperature field, °C: empty or 0 = off; anything outside 1..40 is taken as off. */
+private fun parseDegrees(text: String): Double =
+    parseNum(text, 0.0).takeIf { it in 1.0..40.0 } ?: 0.0
 
 /** Minimum hours from the field: empty or 0 = none, never more than the hours per day. */
 private fun parseMinHours(text: String, hours: String, plug: Plug): Double =

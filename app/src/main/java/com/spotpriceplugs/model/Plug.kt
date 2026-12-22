@@ -36,6 +36,14 @@ data class Plug(
      * (0 = none; never more than [hours]).
      */
     val minHours: Double = 0.0,
+    /**
+     * Thermostat mode (Tasmota with a temperature sensor), °C: in the planned
+     * hours the plug heats to [heatTo]; the rest of the time it only keeps the
+     * room above [keepAbove] (0 = no such protection). 0 = mode off: the
+     * timers switch the relay directly.
+     */
+    val heatTo: Double = 0.0,
+    val keepAbove: Double = 0.0,
     /** Load power, W. 0 = unknown, so no savings in euros are computed. */
     val watts: Double = 0.0,
     /** Device type: PlugKind.TASMOTA / SHELLY_RPC / SHELLY_GEN1 / OPENBEKEN. */
@@ -75,6 +83,9 @@ data class Plug(
     val effectiveWatts: Double get() = if (watts > 0.0) watts else autoWatts
     val hasPlan: Boolean get() = planJson.isNotBlank()
 
+    /** Thermostat mode: only a Tasmota has the rules it needs. */
+    val thermostat: Boolean get() = kind == PlugKind.TASMOTA && heatTo > 0.0
+
     /**
      * Name for display: the device name without the parameters the card already
      * shows elsewhere (area chip, hours/power/max line). Falls back to the IP when
@@ -89,6 +100,8 @@ data class Plug(
         put("hours", hours)
         put("limit", limit)
         put("minHours", minHours)
+        put("heatTo", heatTo)
+        put("keepAbove", keepAbove)
         put("watts", watts)
         put("kind", kind)
         put("power", power)
@@ -115,6 +128,8 @@ data class Plug(
             hours = o.optDouble("hours", 4.0),
             limit = o.optDouble("limit", 0.20),
             minHours = o.optDouble("minHours", 0.0),
+            heatTo = o.optDouble("heatTo", 0.0),
+            keepAbove = o.optDouble("keepAbove", 0.0),
             watts = o.optDouble("watts", 0.0),
             kind = o.optInt("kind", PlugKind.TASMOTA),
             power = o.optBoolean("power", false),

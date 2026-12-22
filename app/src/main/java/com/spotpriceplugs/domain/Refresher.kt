@@ -116,6 +116,11 @@ object Refresher {
                     kind = if (info.openBeken) PlugKind.OPENBEKEN else PlugKind.TASMOTA
                 }
                 val isOpenBeken = kind == PlugKind.OPENBEKEN
+                val thermostat = if (kind == PlugKind.TASMOTA && plug.heatTo > 0.0) {
+                    Tasmota.Thermostat(plug.heatTo, plug.keepAbove)
+                } else {
+                    null
+                }
                 if (plug.mac.isNotBlank() && mac.isNotBlank() && mac != plug.mac) {
                     throw IllegalStateException(msg(R.string.e_wrong_device, plug.ip))
                 }
@@ -166,9 +171,10 @@ object Refresher {
                     if (isOpenBeken) {
                         persisted = OpenBeken.apply(plug.ip, blocks, planned, timersOn = !paused)
                     } else {
-                        Tasmota.apply(plug.ip, blocks, planned, timersOn = !paused)
+                        Tasmota.apply(plug.ip, blocks, planned, timersOn = !paused, thermostat = thermostat)
                     }
-                    power = if (paused) Tasmota.readPower(plug.ip) ?: plug.power else planned
+                    // A thermostat switches by the sensor, not by the plan.
+                    power = if (paused || thermostat != null) Tasmota.readPower(plug.ip) ?: plug.power else planned
                 }
 
                 // The card builds the summary ("on 8 h · avg …") from planJson itself,

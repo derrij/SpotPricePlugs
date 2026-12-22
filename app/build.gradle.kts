@@ -23,8 +23,8 @@ android {
         applicationId = "com.spotpriceplugs.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.1.0"
+        versionCode = 4
+        versionName = "1.2.0"
     }
 
     buildTypes {
@@ -85,4 +85,6 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 
     testImplementation("junit:junit:4.13.2")
+    // The real org.json: Android's copy is only a stub in unit tests.
+    testImplementation("org.json:json:20240303")
 }

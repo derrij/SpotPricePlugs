@@ -34,6 +34,7 @@ no server, no subscription.
 - 🔍 **Finds plugs automatically** — scans the subnet, detects Tasmota, OpenBeken and Shelly (Gen1, Gen2/3).
 - 💶 **Cheapest hours** — picks as many hours per day as you need, VAT included, never above your price cap.
 - 🌡️ **Guaranteed minimum** — optionally keeps a heater on for a few of the cheapest hours every day, even when nothing gets under the cap.
+- 🌡️ **Thermostat mode** — a Tasmota with a temperature sensor (Sonoff TH16, THR320D …) heats to a comfort temperature in the cheapest hours and only guards against the cold the rest of the time.
 - 📅 **The schedule lives in the plug** — timers are stored on the device and keep working with the phone off.
 - 🔁 **Updates itself** — daily after prices are published (≈13:00 CET), retrying if the exchange is late.
 - 📊 **Clear at a glance** — colour price strip for today and tomorrow, current price, time to next switch.
@@ -78,11 +79,18 @@ from Settings and can be edited per plug.
 that cheap, the 2 cheapest hours are taken whatever the price. **Copy name** in the plug card builds
 the right name from its current settings — paste it into the plug's web UI.
 
+**Thermostat mode** (Tasmota with a temperature sensor): set **Heat to °C** and
+**Keep above °C** in the plug card. In the planned hours the plug keeps the
+room at the first temperature; the rest of the time it switches on only when
+the room falls below the second one, whatever the price. The app finds the
+sensor itself (`Status 10`) and writes the logic into the plug's `Rule3`, so
+it works with the phone off.
+
 ## Requirements
 
 - Android 8.0+, on the same local network as the plugs at update time.
 - A plug running **Tasmota** or **Shelly** firmware (no web-UI password).
-- The plug must have its clock set via NTP (internet access); the app adapts to the plug's time zone.
+- The plug must have its clock set via NTP (internet access); the app adapts to the plug's time zone and gives a Tasmota the phone's own.
 
 ## Supported plugs
 

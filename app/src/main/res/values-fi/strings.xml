@@ -106,6 +106,11 @@
     <string name="edit_min_hours">Väh. h/vrk</string>
     <string name="edit_min_hint">Väh. h: pistorasia on päällä vähintään näin monta tuntia joka päivä, vaikka mikään tunti ei alittaisi hintakattoa (valitaan halvimmat). Tyhjä = pois.</string>
     <string name="plug_min">väh. %1$s h</string>
+    <string name="edit_heat_to">Lämmitä °C</string>
+    <string name="edit_keep_above">Vähintään °C</string>
+    <string name="edit_off">pois</string>
+    <string name="edit_thermostat_hint">Termostaatti (Tasmota ja lämpötila-anturi): suunniteltuina tunteina pistorasia lämmittää ensimmäiseen lämpötilaan, muulloin se kytkeytyy päälle vain, jos huone jäähtyy alle toisen, hinnasta riippumatta. Käyttää pistorasian Rule3:a. Tyhjä = pois.</string>
+    <string name="plug_thermostat">termostaatti %1$s °C, väh. %2$s °C</string>
     <string name="edit_unknown">tuntematon</string>
     <string name="legend_cheap">halpa</string>
     <string name="legend_expensive">kallis</string>
@@ -171,6 +176,7 @@
     <string name="e_rejected">%1$s hylkäsi komennon: %2$s</string>
     <string name="e_schedule_rejected">%1$s hylkäsi aikataulun</string>
     <string name="e_too_many_blocks">Yli %1$d päälle/pois-lohkoa — ne eivät mahdu laitteen aikatauluun</string>
+    <string name="e_no_sensor">%1$s: lämpötila-anturia ei löytynyt — termostaattitila tarvitsee sen</string>
 
     <!-- Network errors, accessibility -->
     <string name="e_net_timeout">yhteys aikakatkaistiin</string>

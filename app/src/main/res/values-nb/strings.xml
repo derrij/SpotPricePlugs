@@ -106,6 +106,11 @@
     <string name="edit_min_hours">Min t/døgn</string>
     <string name="edit_min_hint">Min t: så mange timer slås kontakten på hver dag, selv om ingen time er under maksprisen (de billigste velges). Tom = av.</string>
     <string name="plug_min">minst %1$s t</string>
+    <string name="edit_heat_to">Varm til °C</string>
+    <string name="edit_keep_above">Minst °C</string>
+    <string name="edit_off">av</string>
+    <string name="edit_thermostat_hint">Termostat (Tasmota med temperaturføler): i de planlagte timene varmer kontakten til den første temperaturen, resten av tiden slås den på bare hvis rommet blir kaldere enn den andre, uansett pris. Bruker kontaktens Rule3. Tomt = av.</string>
+    <string name="plug_thermostat">termostat %1$s °C, min. %2$s °C</string>
     <string name="edit_unknown">ukjent</string>
     <string name="legend_cheap">billig</string>
     <string name="legend_expensive">dyr</string>
@@ -171,6 +176,7 @@
     <string name="e_rejected">%1$s avviste kommandoen: %2$s</string>
     <string name="e_schedule_rejected">%1$s avviste timeplanen</string>
     <string name="e_too_many_blocks">Flere enn %1$d på/av-blokker — de passer ikke i enhetens timeplan</string>
+    <string name="e_no_sensor">%1$s: fant ingen temperaturføler — termostatmodus trenger en</string>
 
     <!-- Network errors, accessibility -->
     <string name="e_net_timeout">tidsavbrudd for tilkoblingen</string>

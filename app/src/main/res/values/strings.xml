@@ -113,6 +113,11 @@
     <string name="edit_min_hours">Min h/day</string>
     <string name="edit_min_hint">Min h/day: the plug is on at least this long every day, even when no hour is below the max price (the cheapest hours are taken). Empty = off.</string>
     <string name="plug_min">at least %1$s h</string>
+    <string name="edit_heat_to">Heat to °C</string>
+    <string name="edit_keep_above">Keep above °C</string>
+    <string name="edit_off">off</string>
+    <string name="edit_thermostat_hint">Thermostat (Tasmota with a temperature sensor): in the planned hours the plug heats to the first temperature; the rest of the time it switches on only if the room falls below the second one, whatever the price. Uses the plug\'s Rule3. Empty = off.</string>
+    <string name="plug_thermostat">thermostat %1$s °C, min %2$s °C</string>
     <string name="edit_unknown">unknown</string>
     <string name="legend_cheap">cheap</string>
     <string name="legend_expensive">expensive</string>
@@ -179,6 +184,7 @@
     <string name="e_rejected">%1$s rejected the command: %2$s</string>
     <string name="e_schedule_rejected">%1$s rejected the schedule</string>
     <string name="e_too_many_blocks">More than %1$d on/off blocks — they don\'t fit the device schedule</string>
+    <string name="e_no_sensor">%1$s: no temperature sensor found — thermostat mode needs one</string>
 
     <!-- Network errors, accessibility -->
     <string name="e_net_timeout">connection timed out</string>
