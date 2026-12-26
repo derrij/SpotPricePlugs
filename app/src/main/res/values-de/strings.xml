@@ -106,6 +106,9 @@
     <string name="edit_min_hours">Min. h/Tag</string>
     <string name="edit_min_hint">Min. h: So viele Stunden ist die Steckdose jeden Tag an, auch wenn keine Stunde unter dem Höchstpreis liegt (die günstigsten werden gewählt). Leer = aus.</string>
     <string name="plug_min">mind. %1$s h</string>
+    <string name="edit_wait_tomorrow">Auf morgen warten, wenn billiger</string>
+    <string name="edit_wait_tomorrow_hint">Sobald die Preise für morgen da sind und die Stunden morgen günstiger sind als die heute verbleibenden, wird der Rest des Tages übersprungen: nur Min. h läuft.</string>
+    <string name="plug_wait_tomorrow">wartet auf morgen</string>
     <string name="edit_heat_to">Heizen bis °C</string>
     <string name="edit_keep_above">Mindestens °C</string>
     <string name="edit_off">aus</string>

@@ -106,6 +106,9 @@
     <string name="edit_min_hours">Min. h/jour</string>
     <string name="edit_min_hint">Min. h : la prise reste allumée au moins ce temps chaque jour, même si aucune heure n’est sous le prix max (les moins chères sont choisies). Vide = désactivé.</string>
     <string name="plug_min">au moins %1$s h</string>
+    <string name="edit_wait_tomorrow">Attendre demain si c\'est moins cher</string>
+    <string name="edit_wait_tomorrow_hint">Dès que les prix de demain sont publiés et que ses heures sont moins chères que celles qui restent aujourd\'hui, le reste de la journée est sauté : seules les min. h restent.</string>
+    <string name="plug_wait_tomorrow">attend demain</string>
     <string name="edit_heat_to">Chauffer à °C</string>
     <string name="edit_keep_above">Au moins °C</string>
     <string name="edit_off">désactivé</string>

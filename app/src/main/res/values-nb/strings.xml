@@ -106,6 +106,9 @@
     <string name="edit_min_hours">Min t/døgn</string>
     <string name="edit_min_hint">Min t: så mange timer slås kontakten på hver dag, selv om ingen time er under maksprisen (de billigste velges). Tom = av.</string>
     <string name="plug_min">minst %1$s t</string>
+    <string name="edit_wait_tomorrow">Vent til i morgen hvis det er billigere</string>
+    <string name="edit_wait_tomorrow_hint">Når morgendagens priser kommer og timene der er billigere enn det som er igjen i dag, hoppes resten av dagen over: bare min t kjører.</string>
+    <string name="plug_wait_tomorrow">venter til i morgen</string>
     <string name="edit_heat_to">Varm til °C</string>
     <string name="edit_keep_above">Minst °C</string>
     <string name="edit_off">av</string>

@@ -37,6 +37,11 @@ data class Plug(
      */
     val minHours: Double = 0.0,
     /**
+     * Once tomorrow's prices are out and tomorrow is cheaper than the rest of
+     * today, skip the rest of today (keeping [minHours]) and run tomorrow.
+     */
+    val waitTomorrow: Boolean = false,
+    /**
      * Thermostat mode (Tasmota with a temperature sensor), °C: in the planned
      * hours the plug heats to [heatTo]; the rest of the time it only keeps the
      * room above [keepAbove] (0 = no such protection). 0 = mode off: the
@@ -100,6 +105,7 @@ data class Plug(
         put("hours", hours)
         put("limit", limit)
         put("minHours", minHours)
+        put("waitTomorrow", waitTomorrow)
         put("heatTo", heatTo)
         put("keepAbove", keepAbove)
         put("watts", watts)
@@ -128,6 +134,7 @@ data class Plug(
             hours = o.optDouble("hours", 4.0),
             limit = o.optDouble("limit", 0.20),
             minHours = o.optDouble("minHours", 0.0),
+            waitTomorrow = o.optBoolean("waitTomorrow", false),
             heatTo = o.optDouble("heatTo", 0.0),
             keepAbove = o.optDouble("keepAbove", 0.0),
             watts = o.optDouble("watts", 0.0),

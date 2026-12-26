@@ -106,6 +106,9 @@
     <string name="edit_min_hours">Min. val./d.</string>
     <string name="edit_min_hint">Min. val.: tiek valandų lizdas įsijungs kasdien, net jei nė viena valanda nėra pigesnė už ribą (imamos pigiausios). Tuščia = išjungta.</string>
     <string name="plug_min">bent %1$s val.</string>
+    <string name="edit_wait_tomorrow">Laukti rytojaus, jei pigiau</string>
+    <string name="edit_wait_tomorrow_hint">Kai paskelbiamos rytojaus kainos ir rytojaus valandos pigesnės už likusias šiandien, likusi diena praleidžiama: įsijungia tik min. val.</string>
+    <string name="plug_wait_tomorrow">laukia rytojaus</string>
     <string name="edit_heat_to">Šildyti iki °C</string>
     <string name="edit_keep_above">Ne žemiau °C</string>
     <string name="edit_off">išj.</string>

@@ -127,7 +127,8 @@ object Refresher {
 
                 val plans = Planner.build(
                     context, region, Vat.effective(region, store.vat), plug.hours, plug.limit, now,
-                    doneToday = doneToday(plug.planJson, now), minHours = plug.minHours
+                    doneToday = doneToday(plug.planJson, now), minHours = plug.minHours,
+                    waitForTomorrow = plug.waitTomorrow
                 )
                 if (plans.isEmpty()) {
                     throw IllegalStateException(msg(R.string.r_no_prices))

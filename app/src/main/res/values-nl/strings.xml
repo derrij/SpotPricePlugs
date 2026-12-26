@@ -106,6 +106,9 @@
     <string name="edit_min_hours">Min. u/dag</string>
     <string name="edit_min_hint">Min. u: zoveel uur gaat de stekker elke dag aan, ook als geen enkel uur onder de maximumprijs ligt (de goedkoopste worden gekozen). Leeg = uit.</string>
     <string name="plug_min">min. %1$s u</string>
+    <string name="edit_wait_tomorrow">Wacht op morgen als dat goedkoper is</string>
+    <string name="edit_wait_tomorrow_hint">Zodra de prijzen van morgen bekend zijn en die uren goedkoper zijn dan wat vandaag nog over is, wordt de rest van vandaag overgeslagen: alleen min. u blijft.</string>
+    <string name="plug_wait_tomorrow">wacht op morgen</string>
     <string name="edit_heat_to">Verwarm tot °C</string>
     <string name="edit_keep_above">Minimaal °C</string>
     <string name="edit_off">uit</string>

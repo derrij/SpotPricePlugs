@@ -106,6 +106,9 @@
     <string name="edit_min_hours">Мин. ч в сутки</string>
     <string name="edit_min_hint">Мин. ч: столько часов розетка включится каждый день, даже если ни один час не дешевле лимита (берутся самые дешёвые). Пусто — выкл.</string>
     <string name="plug_min">мин. %1$s ч</string>
+    <string name="edit_wait_tomorrow">Ждать завтра, если дешевле</string>
+    <string name="edit_wait_tomorrow_hint">Когда выйдут завтрашние цены и завтрашние часы окажутся дешевле оставшихся сегодня, остаток сегодняшнего дня пропускается: включаются только мин. ч.</string>
+    <string name="plug_wait_tomorrow">ждёт завтра</string>
     <string name="edit_heat_to">Греть до °C</string>
     <string name="edit_keep_above">Не ниже °C</string>
     <string name="edit_off">выкл</string>

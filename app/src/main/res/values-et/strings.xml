@@ -106,6 +106,9 @@
     <string name="edit_min_hours">Min h/päevas</string>
     <string name="edit_min_hint">Min h: nii mitu tundi lülitub pistik iga päev sisse ka siis, kui ükski tund pole hinnalaest odavam (võetakse odavaimad). Tühi = väljas.</string>
     <string name="plug_min">vähemalt %1$s h</string>
+    <string name="edit_wait_tomorrow">Oota homset, kui see on odavam</string>
+    <string name="edit_wait_tomorrow_hint">Kui homsed hinnad on avaldatud ja homsed tunnid on odavamad kui täna järele jäänud, jäetakse ülejäänud tänane päev vahele: töötab ainult min h.</string>
+    <string name="plug_wait_tomorrow">ootab homset</string>
     <string name="edit_heat_to">Küta kuni °C</string>
     <string name="edit_keep_above">Mitte alla °C</string>
     <string name="edit_off">väljas</string>

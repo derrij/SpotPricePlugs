@@ -406,6 +406,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         hours: Double,
         limit: Double,
         minHours: Double,
+        waitTomorrow: Boolean,
         watts: Double,
         heatTo: Double,
         keepAbove: Double
@@ -413,8 +414,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         store.updatePlug(plug.ip) {
             val thermostatChanged = it.heatTo != heatTo || it.keepAbove != keepAbove
             it.copy(
-                region = region, hours = hours, limit = limit, minHours = minHours, watts = watts,
-                heatTo = heatTo, keepAbove = keepAbove,
+                region = region, hours = hours, limit = limit, minHours = minHours, waitTomorrow = waitTomorrow,
+                watts = watts, heatTo = heatTo, keepAbove = keepAbove,
                 // The thermostat lives on the plug, not in the timer list
                 // compared before a background write: make the next run write it.
                 applied = if (thermostatChanged) "" else it.applied,

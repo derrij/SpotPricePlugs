@@ -106,6 +106,9 @@
     <string name="edit_min_hours">Min h/dygn</string>
     <string name="edit_min_hint">Min h: så många timmar slås uttaget på varje dag, även om ingen timme är under maxpriset (de billigaste väljs). Tomt = av.</string>
     <string name="plug_min">minst %1$s h</string>
+    <string name="edit_wait_tomorrow">Vänta på i morgon om det är billigare</string>
+    <string name="edit_wait_tomorrow_hint">När morgondagens priser kommer och dess timmar är billigare än de som återstår i dag hoppas resten av dagen över: bara min h körs.</string>
+    <string name="plug_wait_tomorrow">väntar på i morgon</string>
     <string name="edit_heat_to">Värm till °C</string>
     <string name="edit_keep_above">Minst °C</string>
     <string name="edit_off">av</string>

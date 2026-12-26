@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -23,6 +24,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -43,6 +45,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -80,6 +83,7 @@ fun PlugCard(
         hours: Double,
         limit: Double,
         minHours: Double,
+        waitTomorrow: Boolean,
         watts: Double,
         heatTo: Double,
         keepAbove: Double
@@ -98,6 +102,7 @@ fun PlugCard(
     var hours by rememberSaveable(plug.ip) { mutableStateOf("") }
     var limit by rememberSaveable(plug.ip) { mutableStateOf("") }
     var minHours by rememberSaveable(plug.ip) { mutableStateOf("") }
+    var waitTomorrow by rememberSaveable(plug.ip) { mutableStateOf(false) }
     var watts by rememberSaveable(plug.ip) { mutableStateOf("") }
     var heatTo by rememberSaveable(plug.ip) { mutableStateOf("") }
     var keepAbove by rememberSaveable(plug.ip) { mutableStateOf("") }
@@ -109,6 +114,7 @@ fun PlugCard(
         hours = trimNum(plug.hours)
         limit = trimNum(plug.limit)
         minHours = if (plug.minHours > 0.0) trimNum(plug.minHours) else ""
+        waitTomorrow = plug.waitTomorrow
         watts = trimWatts(plug.watts)
         heatTo = if (plug.heatTo > 0.0) trimNum(plug.heatTo) else ""
         keepAbove = if (plug.keepAbove > 0.0) trimNum(plug.keepAbove) else ""
@@ -281,6 +287,7 @@ fun PlugCard(
                     watts = watts, onWatts = { watts = it; regionInvalid = false },
                     measuredWatts = plug.autoWatts
                 )
+                WaitTomorrowField(waitTomorrow, onChange = { waitTomorrow = it })
                 // Thermostat mode needs Tasmota rules and a sensor on the plug.
                 if (plug.kind == PlugKind.TASMOTA) {
                     ThermostatFields(
@@ -316,6 +323,7 @@ fun PlugCard(
                                 parseNum(hours, plug.hours),
                                 parseNum(limit, plug.limit),
                                 parseMinHours(minHours, hours, plug),
+                                waitTomorrow,
                                 parseWatts(watts, plug.watts),
                                 parseDegrees(heatTo),
                                 parseDegrees(keepAbove)
@@ -357,6 +365,7 @@ fun PlugCard(
                 }
                 val params = stringResource(R.string.plug_params, trimNum(plug.hours), trimNum(plug.limit)) +
                     (if (plug.minHours > 0.0) " · " + stringResource(R.string.plug_min, trimNum(plug.minHours)) else "") +
+                    (if (plug.waitTomorrow) " · " + stringResource(R.string.plug_wait_tomorrow) else "") +
                     if (plug.thermostat) " · " + stringResource(
                         R.string.plug_thermostat,
                         trimNum(plug.heatTo),
@@ -453,6 +462,25 @@ private fun EditFields(
     }
     Spacer(Modifier.height(4.dp))
     Hint(stringResource(R.string.edit_min_hint))
+}
+
+@Composable
+private fun WaitTomorrowField(checked: Boolean, onChange: (Boolean) -> Unit) {
+    Spacer(Modifier.height(6.dp))
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+    ) {
+        Text(
+            stringResource(R.string.edit_wait_tomorrow),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f)
+        )
+        Switch(checked = checked, onCheckedChange = null)
+    }
+    Hint(stringResource(R.string.edit_wait_tomorrow_hint))
 }
 
 @Composable

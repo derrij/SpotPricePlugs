@@ -309,4 +309,43 @@ class PlannerTest {
         assertEquals(8, plans[0].chosen.size) // all above the cap: just the minimum
         assertEquals(8, plans[1].chosen.size) // 1 h cheap + 1 h to reach the minimum
     }
+
+    @Test fun waitForTomorrowSkipsTheRestOfTodayWhenTomorrowIsCheaper() {
+        // At 14:05 today only 0.20 is left; tomorrow has 2 h at 0.05.
+        val plans = Planner.plan(
+            listOf(day(today, range("18:00", "20:00", 0.20)), day(tomorrow, range("02:00", "04:00", 0.05))),
+            2.0, 1.0, at(today, 14, 5), waitForTomorrow = true
+        )
+        assertTrue(plans[0].chosen.isEmpty())
+        assertTrue(plans[0].blocks.isEmpty())
+        assertEquals(8, plans[1].chosen.size)
+        assertTrue(plans[1].chosen.all { it.price == 0.05 })
+    }
+
+    @Test fun waitForTomorrowKeepsTodayWhenTodayIsCheaper() {
+        val plans = Planner.plan(
+            listOf(day(today, range("18:00", "20:00", 0.05)), day(tomorrow, range("02:00", "04:00", 0.20))),
+            2.0, 1.0, at(today, 14, 5), waitForTomorrow = true
+        )
+        assertEquals(8, plans[0].chosen.size)
+        assertEquals(8, plans[1].chosen.size)
+    }
+
+    @Test fun waitForTomorrowStillRunsTheMinimumToday() {
+        val plans = Planner.plan(
+            listOf(day(today, range("18:00", "20:00", 0.20)), day(tomorrow, range("02:00", "06:00", 0.05))),
+            4.0, 1.0, at(today, 14, 5), minHours = 1.0, waitForTomorrow = true
+        )
+        assertEquals(4, plans[0].chosen.size)
+        assertTrue(plans[0].chosen.all { it.price == 0.20 })
+        assertEquals(16, plans[1].chosen.size)
+    }
+
+    @Test fun waitForTomorrowDoesNothingWithoutTomorrowsPrices() {
+        val p = Planner.plan(
+            listOf(day(today, range("18:00", "20:00", 0.20))),
+            2.0, 1.0, at(today, 14, 5), waitForTomorrow = true
+        ).single()
+        assertEquals(8, p.chosen.size)
+    }
 }

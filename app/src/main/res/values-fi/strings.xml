@@ -106,6 +106,9 @@
     <string name="edit_min_hours">Väh. h/vrk</string>
     <string name="edit_min_hint">Väh. h: pistorasia on päällä vähintään näin monta tuntia joka päivä, vaikka mikään tunti ei alittaisi hintakattoa (valitaan halvimmat). Tyhjä = pois.</string>
     <string name="plug_min">väh. %1$s h</string>
+    <string name="edit_wait_tomorrow">Odota huomista, jos se on halvempi</string>
+    <string name="edit_wait_tomorrow_hint">Kun huomisen hinnat julkaistaan ja huomisen tunnit ovat halvempia kuin tämän päivän jäljellä olevat, loppupäivä ohitetaan: vain väh. h on päällä.</string>
+    <string name="plug_wait_tomorrow">odottaa huomista</string>
     <string name="edit_heat_to">Lämmitä °C</string>
     <string name="edit_keep_above">Vähintään °C</string>
     <string name="edit_off">pois</string>

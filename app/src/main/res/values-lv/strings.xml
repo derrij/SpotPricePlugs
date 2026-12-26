@@ -106,6 +106,9 @@
     <string name="edit_min_hours">Min. h/dienā</string>
     <string name="edit_min_hint">Min. h: tik stundas kontaktligzda ieslēgsies katru dienu, pat ja neviena stunda nav lētāka par limitu (tiek ņemtas lētākās). Tukšs = izslēgts.</string>
     <string name="plug_min">vismaz %1$s h</string>
+    <string name="edit_wait_tomorrow">Gaidīt rītdienu, ja tā lētāka</string>
+    <string name="edit_wait_tomorrow_hint">Kad iznāk rītdienas cenas un rītdienas stundas ir lētākas par šodien atlikušajām, pārējā šodiena tiek izlaista: ieslēdzas tikai min. h.</string>
+    <string name="plug_wait_tomorrow">gaida rītdienu</string>
     <string name="edit_heat_to">Sildīt līdz °C</string>
     <string name="edit_keep_above">Ne zemāk par °C</string>
     <string name="edit_off">izsl.</string>

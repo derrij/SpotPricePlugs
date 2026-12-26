@@ -106,6 +106,9 @@
     <string name="edit_min_hours">Min. h/dzień</string>
     <string name="edit_min_hint">Min. h: tyle godzin gniazdko włączy się codziennie, nawet gdy żadna godzina nie jest tańsza od limitu (wybierane są najtańsze). Puste = wył.</string>
     <string name="plug_min">min. %1$s h</string>
+    <string name="edit_wait_tomorrow">Czekaj na jutro, jeśli taniej</string>
+    <string name="edit_wait_tomorrow_hint">Gdy pojawią się jutrzejsze ceny, a jutrzejsze godziny są tańsze od pozostałych dziś, reszta dnia jest pomijana: działa tylko min. h.</string>
+    <string name="plug_wait_tomorrow">czeka na jutro</string>
     <string name="edit_heat_to">Grzej do °C</string>
     <string name="edit_keep_above">Nie mniej niż °C</string>
     <string name="edit_off">wył.</string>

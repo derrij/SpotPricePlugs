@@ -113,6 +113,9 @@
     <string name="edit_min_hours">Min h/day</string>
     <string name="edit_min_hint">Min h/day: the plug is on at least this long every day, even when no hour is below the max price (the cheapest hours are taken). Empty = off.</string>
     <string name="plug_min">at least %1$s h</string>
+    <string name="edit_wait_tomorrow">Wait for tomorrow if it is cheaper</string>
+    <string name="edit_wait_tomorrow_hint">Once tomorrow\'s prices are out and its hours are cheaper than what is left today, the rest of today is skipped: only Min h/day still runs.</string>
+    <string name="plug_wait_tomorrow">waits for tomorrow</string>
     <string name="edit_heat_to">Heat to °C</string>
     <string name="edit_keep_above">Keep above °C</string>
     <string name="edit_off">off</string>
