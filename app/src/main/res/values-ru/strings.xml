@@ -175,7 +175,12 @@
     <string name="r_mixed">Обновлено: %1$d, ошибок: %2$d</string>
 
     <!-- Device errors -->
-    <string name="e_incomplete">Данные за %1$s неполные: нет %2$d слотов. Биржа ещё не опубликовала цены?</string>
+    <plurals name="e_incomplete">
+        <item quantity="one">Данные за %1$s неполные: нет %2$d слота. Биржа ещё не опубликовала цены?</item>
+        <item quantity="few">Данные за %1$s неполные: нет %2$d слотов. Биржа ещё не опубликовала цены?</item>
+        <item quantity="many">Данные за %1$s неполные: нет %2$d слотов. Биржа ещё не опубликовала цены?</item>
+        <item quantity="other">Данные за %1$s неполные: нет %2$d слота. Биржа ещё не опубликовала цены?</item>
+    </plurals>
     <string name="e_http">%1$s вернул HTTP %2$d</string>
     <string name="e_no_reply">%1$s не ответил: %2$s</string>
     <string name="e_rejected">%1$s отклонил команду: %2$s</string>

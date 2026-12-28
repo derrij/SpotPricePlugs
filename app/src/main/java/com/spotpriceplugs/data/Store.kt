@@ -121,21 +121,46 @@ class Store(context: Context) {
         get() = sp.getString("dismissedVersion", "") ?: ""
         set(value) = sp.edit().putString("dismissedVersion", value).apply()
 
+    /**
+     * The saved plugs. An entry that cannot be read is skipped rather than
+     * losing the whole list; when anything was skipped, the stored text is
+     * first copied to [UNREADABLE_KEY], because the next write of the list
+     * would replace it for good.
+     */
     var plugs: List<Plug>
         get() {
-            val raw = sp.getString("plugs", "[]") ?: "[]"
-            return try {
-                val arr = JSONArray(raw)
-                (0 until arr.length()).map { Plug.fromJson(arr.getJSONObject(it)) }
+            val raw = sp.getString(PLUGS_KEY, "[]") ?: "[]"
+            val arr = try {
+                JSONArray(raw)
             } catch (e: Exception) {
-                emptyList()
+                keepUnreadable(raw)
+                return emptyList()
             }
+            val out = ArrayList<Plug>(arr.length())
+            for (i in 0 until arr.length()) {
+                val item = arr.optJSONObject(i)
+                val plug = try {
+                    item?.let(Plug::fromJson)
+                } catch (e: Exception) {
+                    null
+                }
+                if (plug != null) out.add(plug)
+            }
+            if (out.size != arr.length()) keepUnreadable(raw)
+            return out
         }
         set(value) {
             val arr = JSONArray()
             value.forEach { arr.put(it.toJson()) }
-            sp.edit().putString("plugs", arr.toString()).apply()
+            sp.edit().putString(PLUGS_KEY, arr.toString()).apply()
         }
+
+    /** A copy of a plug list that could not be read in full, for recovery by hand. */
+    private fun keepUnreadable(raw: String) {
+        if (sp.getString(UNREADABLE_KEY, null) == raw) return
+        sp.edit().putString(UNREADABLE_KEY, raw).apply()
+        android.util.Log.w("Store", "Plug list partly unreadable; copy kept under $UNREADABLE_KEY")
+    }
 
     /**
      * Read-modify-write of the plug list as one step. The UI thread and the
@@ -220,5 +245,8 @@ class Store(context: Context) {
     private companion object {
         /** One lock for every Store instance: they all share the same prefs file. */
         val LOCK = Any()
+
+        const val PLUGS_KEY = "plugs"
+        const val UNREADABLE_KEY = "plugs_unreadable"
     }
 }

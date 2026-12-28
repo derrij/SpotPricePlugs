@@ -233,8 +233,9 @@ object Refresher {
             }
         }
 
-        // Tomorrow's prices appear around 13:00 CET. If the plan only covers
-        // today, it is worth checking again in 15 minutes (at most 5 times a day).
+        // Tomorrow's prices appear around 13:00 CET, but on a bad day the
+        // exchange publishes hours late. While the plan only covers today,
+        // look again: soon at first, then less often, until the evening.
         // Only a run that did get prices says anything about tomorrow.
         val today = now.toLocalDate().toString()
         if (store.retryDay != today) {
@@ -242,8 +243,8 @@ object Refresher {
             store.retryCount = 0
         }
         val waitingForTomorrow = plansBuilt > 0 && daysCovered < 2 && now.hour in 12..19
-        if (waitingForTomorrow && store.retryCount < 5) {
-            store.retryAt = System.currentTimeMillis() + 15 * 60_000L
+        if (waitingForTomorrow && store.retryCount < MAX_RETRIES) {
+            store.retryAt = System.currentTimeMillis() + retryDelayMinutes(store.retryCount) * 60_000L
             store.retryCount += 1
         } else if (plansBuilt > 0) {
             store.retryAt = 0L
@@ -277,6 +278,20 @@ object Refresher {
             updates.values.minOfOrNull { it.nextAt } ?: 0L
         )
     }
+
+    /**
+     * Minutes until the next look for tomorrow's prices, [done] looks having
+     * found nothing yet: 15, 15, 30, 30, then hourly. Retries start only up
+     * to 19:59, so the last one comes before about 21:00.
+     */
+    internal fun retryDelayMinutes(done: Int): Long = when {
+        done < 2 -> 15L
+        done < 4 -> 30L
+        else -> 60L
+    }
+
+    /** Upper bound on looks for tomorrow's prices per day (the evening cut-off usually ends them first). */
+    private const val MAX_RETRIES = 12
 
     /** A plug is due when its time is at most this far ahead (alarms are not to the second). */
     private const val DUE_SLACK_MS = 2 * 60_000L

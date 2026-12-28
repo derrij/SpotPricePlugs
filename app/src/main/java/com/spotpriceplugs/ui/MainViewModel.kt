@@ -411,20 +411,30 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         heatTo: Double,
         keepAbove: Double
     ) {
+        var replan = false
         store.updatePlug(plug.ip) {
             val thermostatChanged = it.heatTo != heatTo || it.keepAbove != keepAbove
+            // Anything that changes what the timers should say (power only
+            // changes the savings figure).
+            val planChanged = thermostatChanged || it.region != region || it.hours != hours ||
+                it.limit != limit || it.minHours != minHours || it.waitTomorrow != waitTomorrow
+            replan = planChanged && it.managed
             it.copy(
                 region = region, hours = hours, limit = limit, minHours = minHours, waitTomorrow = waitTomorrow,
                 watts = watts, heatTo = heatTo, keepAbove = keepAbove,
                 // The thermostat lives on the plug, not in the timer list
                 // compared before a background write: make the next run write it.
                 applied = if (thermostatChanged) "" else it.applied,
-                nextAt = if (thermostatChanged) System.currentTimeMillis() else it.nextAt
+                // Due now: if the write below cannot run (another update is
+                // going, or no Wi-Fi), the background catches up shortly.
+                nextAt = if (replan) System.currentTimeMillis() else it.nextAt
             )
         }
         Scheduler.schedule(context)
         reload()
         say(R.string.msg_saved_plug, plug.displayName)
+        // Write the new plan to the plug now rather than at the next daily run.
+        if (replan && Scanner.lanAvailable(context)) refresh(setOf(plug.ip))
     }
 
     fun deletePlug(plug: Plug) {

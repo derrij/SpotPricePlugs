@@ -173,7 +173,10 @@
     <string name="r_mixed">Aktualisiert: %1$d, Fehler: %2$d</string>
 
     <!-- Device errors -->
-    <string name="e_incomplete">Daten für %1$s sind unvollständig: %2$d Slots fehlen. Preise noch nicht veröffentlicht?</string>
+    <plurals name="e_incomplete">
+        <item quantity="one">Daten für %1$s sind unvollständig: %2$d Slot fehlt. Preise noch nicht veröffentlicht?</item>
+        <item quantity="other">Daten für %1$s sind unvollständig: %2$d Slots fehlen. Preise noch nicht veröffentlicht?</item>
+    </plurals>
     <string name="e_http">%1$s gab HTTP %2$d zurück</string>
     <string name="e_no_reply">%1$s antwortete nicht: %2$s</string>
     <string name="e_rejected">%1$s lehnte den Befehl ab: %2$s</string>

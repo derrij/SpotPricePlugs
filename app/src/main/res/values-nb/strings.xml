@@ -173,7 +173,10 @@
     <string name="r_mixed">Oppdatert: %1$d, feil: %2$d</string>
 
     <!-- Device errors -->
-    <string name="e_incomplete">Data for %1$s er ufullstendige: %2$d intervaller mangler. Prisene ikke publisert ennå?</string>
+    <plurals name="e_incomplete">
+        <item quantity="one">Data for %1$s er ufullstendige: %2$d intervall mangler. Prisene ikke publisert ennå?</item>
+        <item quantity="other">Data for %1$s er ufullstendige: %2$d intervaller mangler. Prisene ikke publisert ennå?</item>
+    </plurals>
     <string name="e_http">%1$s returnerte HTTP %2$d</string>
     <string name="e_no_reply">%1$s svarte ikke: %2$s</string>
     <string name="e_rejected">%1$s avviste kommandoen: %2$s</string>

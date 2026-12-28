@@ -173,7 +173,10 @@
     <string name="r_mixed">Päivitetty: %1$d, virheitä: %2$d</string>
 
     <!-- Device errors -->
-    <string name="e_incomplete">Tiedot %1$s ovat puutteelliset: puuttuu %2$d jaksoa. Hintojako ei ole vielä julkaistu?</string>
+    <plurals name="e_incomplete">
+        <item quantity="one">Tiedot %1$s ovat puutteelliset: puuttuu %2$d jakso. Hintoja ei ole vielä julkaistu?</item>
+        <item quantity="other">Tiedot %1$s ovat puutteelliset: puuttuu %2$d jaksoa. Hintoja ei ole vielä julkaistu?</item>
+    </plurals>
     <string name="e_http">%1$s palautti HTTP %2$d</string>
     <string name="e_no_reply">%1$s ei vastannut: %2$s</string>
     <string name="e_rejected">%1$s hylkäsi komennon: %2$s</string>

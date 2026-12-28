@@ -173,7 +173,10 @@
     <string name="r_mixed">Uppdaterade: %1$d, fel: %2$d</string>
 
     <!-- Device errors -->
-    <string name="e_incomplete">Data för %1$s är ofullständig: %2$d intervall saknas. Priserna inte publicerade än?</string>
+    <plurals name="e_incomplete">
+        <item quantity="one">Data för %1$s är ofullständig: %2$d intervall saknas. Priserna inte publicerade än?</item>
+        <item quantity="other">Data för %1$s är ofullständig: %2$d intervall saknas. Priserna inte publicerade än?</item>
+    </plurals>
     <string name="e_http">%1$s returnerade HTTP %2$d</string>
     <string name="e_no_reply">%1$s svarade inte: %2$s</string>
     <string name="e_rejected">%1$s avvisade kommandot: %2$s</string>

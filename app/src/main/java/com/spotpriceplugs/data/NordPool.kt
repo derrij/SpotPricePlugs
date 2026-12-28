@@ -2,6 +2,7 @@ package com.spotpriceplugs.data
 
 import com.spotpriceplugs.R
 import com.spotpriceplugs.msg
+import com.spotpriceplugs.msgPlural
 import android.content.Context
 import org.json.JSONObject
 import java.io.File
@@ -92,7 +93,7 @@ object NordPool {
             t = t.plusMinutes(15)
         }
         if (missing > 0) {
-            throw PriceError(msg(R.string.e_incomplete, day.toString(), missing))
+            throw PriceError(msgPlural(R.plurals.e_incomplete, missing, day.toString(), missing))
         }
         slots
     }

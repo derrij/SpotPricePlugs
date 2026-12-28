@@ -227,7 +227,7 @@ their own values and are edited via "Edit".
 |---|---|
 | Daily at **14:05** in the phone's local time | The exchange has already published tomorrow's prices → the plan is extended by a day |
 | End of the plan's last block | The plan is used up → a new one is built immediately |
-| Tomorrow's prices not out yet | Retry in 15 minutes (up to 5 attempts), no spam at night |
+| Tomorrow's prices not out yet | Retry after 15, 15, 30, 30 minutes, then hourly until about 21:00; no spam at night |
 | Phone reboot, time/time-zone change, APK update | Alarms are re-armed |
 | Opening the app | Shows the state; updating — via the button |
 | Every 12 hours (on open or in the background) | Check for a new version on GitHub Releases; in the background — a notification |
